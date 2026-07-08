@@ -1,0 +1,258 @@
+{
+  "app": {
+    "title": "CYBERGAMESHOW",
+    "subtitle": "INTERACTIVE 2026"
+  },
+  "login": {
+    "namePlaceholder": "Your name",
+    "nameLabel": "Name",
+    "element": "ELEMENT",
+    "chooseTeam": "Choose your element",
+    "chooseRole": "How do you want to play?",
+    "roleCaptain": "TEAM CAPTAIN",
+    "roleCaptainDesc": "Create your mini-team",
+    "roleParticipant": "PARTICIPANT",
+    "roleParticipantDesc": "Join with your captain's code",
+    "chooseMiniTeam": "Choose your team name",
+    "miniTeamNameTaken": "Name already taken",
+    "enterCode": "Enter the 4-digit code",
+    "codeInvalid": "Invalid code",
+    "codeWrongTeam": "Code belongs to a different element",
+    "noNewTeams": "Game started: join with a code",
+    "miniTeamFull": "Mini-team is full",
+    "tooManyAttempts": "Too many attempts. Try again in a few seconds",
+    "join": "JOIN",
+    "next": "NEXT",
+    "nameTooLong": "Max 25 characters",
+    "nameRequired": "Enter a name",
+    "teamFull": "Team full",
+    "teamLocked": "Team locked",
+    "connecting": "CONNECTING...",
+    "createTeam": "CREATE TEAM",
+    "back": "BACK"
+  },
+  "miniTeam": {
+    "yourCode": "Your code",
+    "shareCode": "Share this code with your team",
+    "captain": "CAPTAIN",
+    "yourTeam": "Your mini-team",
+    "code": "CODE",
+    "share": "SHARE",
+    "copied": "COPIED",
+    "shareTitle": "CYBERGAMESHOW — Join my team",
+    "shareText": "Join my team {team} on CYBERGAMESHOW! Code: {code}"
+  },
+  "lobby": {
+    "waiting": "Waiting for the game to start...",
+    "players": "players",
+    "getReady": "Get ready!",
+    "miniTeam": "Mini-team",
+    "systemEngaged": "SYSTEM:ENGAGED"
+  },
+  "elements": {
+    "blue": "Water",
+    "red": "Fire",
+    "green": "Earth",
+    "yellow": "Air"
+  },
+  "captain": {
+    "banner": "You are captain — don't leave the game"
+  },
+  "waiting": {
+    "title": "WAITING",
+    "score": "Score",
+    "points": "points",
+    "nextQuestion": "Waiting for the game to start"
+  },
+  "rounds": {
+    "round1": "THE MUSIC QUIZ",
+    "round2": "THE VIDEO QUIZ",
+    "round3": "FAMOUS FACES",
+    "roundN": "ROUND {round}",
+    "semifinalissima": "SEMIFINAL",
+    "nextIncoming": "NEXT QUESTION INCOMING...",
+    "aboutToStart": "ABOUT TO START..."
+  },
+  "rules": {
+    "title": "RULES",
+    "howToPlay": "HOW TO PLAY",
+    "haveFun": "HAVE FUN EVERYONE!",
+    "close": "CLOSE",
+    "rule1": {
+      "title": "Only the Captain",
+      "text": "Only the team captain can press the buzzer and answer. The rest of the team supports and suggests."
+    },
+    "rule2": {
+      "title": "Press only if you know",
+      "text": "Only press the buzzer if you really know the answer. Don't book it just to block the others — that's not fair play!"
+    },
+    "rule3": {
+      "title": "Chat opens on buzz",
+      "text": "After pressing the buzzer, a chat opens where the captain writes the answer. Use it carefully."
+    },
+    "rule4": {
+      "title": "Team work",
+      "text": "The team can suggest to the captain at the moment of the buzz, but it's the captain who writes the final answer."
+    },
+    "rule5": {
+      "title": "No bad language",
+      "text": "Language in the chat must be respectful. Swearing or insults can lead to disqualification."
+    },
+    "rule6": {
+      "title": "One buzz per question",
+      "text": "Each team can buzz once per question. Think carefully before booking it!"
+    },
+    "rule7": {
+      "title": "Round 1 — The Music Quiz",
+      "text": "Answer with the artist and/or song title. You can earn partial points for artist or title separately."
+    },
+    "rule8": {
+      "title": "Respect the game",
+      "text": "The host's verdict is final. Enjoy the show and have fun with your team!"
+    }
+  },
+  "countdown": {
+    "ready": "READY?"
+  },
+  "buzzer": {
+    "buzz": "BUZZ!",
+    "press": "PRESS!",
+    "wait": "WAIT FOR BUZZER"
+  },
+  "green": {
+    "yourTurn": "YOUR TURN!",
+    "typeAnswer": "Type your answer...",
+    "submit": "SUBMIT",
+    "timeLeft": "Time left",
+    "teamAnswering": "Your team is answering!",
+    "helpTeam": "Help your teammates!"
+  },
+  "red": {
+    "locked": "LOCKED",
+    "teamAnswering": "Team {team} is answering..."
+  },
+  "correct": {
+    "title": "CORRECT!",
+    "wellDone": "Well done!",
+    "points": "+{points} points"
+  },
+  "error": {
+    "title": "WRONG!",
+    "wrong": "Incorrect answer",
+    "tryAgain": "Buzzers reopened..."
+  },
+  "reveal": {
+    "title": "THE ANSWER WAS..."
+  },
+  "chat": {
+    "placeholder": "Suggest... (max 40 chars)",
+    "send": "Send"
+  },
+  "roundWinner": {
+    "title": "YOU WON THE ROUND!",
+    "round": "ROUND {round}",
+    "points": "+{points} points",
+    "celebrate": "Great job!",
+    "miniTeam": "MINI-TEAM"
+  },
+  "states": {
+    "classifica": "LEADERBOARD",
+    "roundInProgress": "ROUND IN PROGRESS",
+    "captainBuzzing": "THE CAPTAIN\nIS BUZZING",
+    "waitingForBuzz": "WAITING FOR BUZZ...",
+    "waitingForNextRound": "WAITING FOR THE NEXT ROUND...",
+    "roundWithLabel": "ROUND {round} — {name}",
+    "winnerSuspense": "THE WINNER\nOF ROUND {round}\nIS…",
+    "winnerRoundLabel": "ROUND {round}",
+    "winnerIntro": "WINS THE ROUND",
+    "miniTeamLabel": "MINI-TEAM: {name}",
+    "classificaObscured": "LEADERBOARD HIDDEN",
+    "finalistsComingSoon": "FINALISTS WILL BE REVEALED SHORTLY",
+    "watchMainScreen": "WATCH THE MAIN SCREEN",
+    "youBadge": "YOU",
+    "points": "PT",
+    "miniTeamsLabel": "MINI TEAMS",
+    "reconnecting": "RECONNECTING...",
+    "reconnectingBar": "reconnecting..."
+  },
+  "paused": {
+    "title": "GAME PAUSED",
+    "message": "We'll be back shortly..."
+  },
+  "spectator": {
+    "title": "WATCH THE SHOW",
+    "semifinale": "Follow the semifinal on the big screen!",
+    "finalissima": "Follow the final on the big screen!",
+    "mode": "SPECTATOR MODE",
+    "semifinaleInProgress": "SEMIFINAL\nIN PROGRESS",
+    "watchMainScreen": "WATCH THE MAIN SCREEN",
+    "live": "LIVE",
+    "manchesWon": "ROUNDS WON"
+  },
+  "eliminated": {
+    "title": "YOU'VE BEEN ELIMINATED",
+    "message": "Keep watching the show!",
+    "msg": "Keep watching the show!",
+    "congrats": "You did a great job!",
+    "header": "SEMIFINAL — RESULT",
+    "confirmed": "ELIMINATION_CONFIRMED",
+    "thanks": "THANKS FOR PLAYING"
+  },
+  "finalist": {
+    "title": "YOU'RE IN THE FINAL!",
+    "message": "Get ready for the grand finale!",
+    "msg": "Get ready for the grand finale!",
+    "header": "SEMIFINAL — PASSED",
+    "confirmed": "FINALIST_CONFIRMED",
+    "prepare": "GET READY FOR THE FINAL"
+  },
+  "finalissima": {
+    "active": "YOU'RE PLAYING!",
+    "waiting": "Wait for your turn...",
+    "timerStart": "GO!",
+    "correct": "CORRECT! Keep going...",
+    "wrong": "WRONG! Starting over!",
+    "timeHidden": "Scores are secret...",
+    "reveal": "AND THE WINNER IS...",
+    "yourTurn": "YOUR TURN",
+    "header": "FINAL — YOUR TURN",
+    "waitingFirst": "WAITING FOR THE FIRST QUESTION...",
+    "turn": "FINAL — TURN {turn}",
+    "correctAnswers": "{count} CORRECT ANSWERS"
+  },
+  "finale": {
+    "lobby": "SEMIFINAL INCOMING...",
+    "wait": "Get ready for the results!",
+    "winner": "VICTORY!",
+    "winnerMsg": "Your team won!",
+    "loser": "ELIMINATED",
+    "loserMsg": "Not this time...",
+    "end": "THANK YOU!",
+    "endMsg": "Thanks for playing!",
+    "seeYou": "See you next time!",
+    "ranking": "FINAL RANKING",
+    "protocolActivated": "VICTORY PROTOCOL — ACTIVATED",
+    "protocol": "VICTORY PROTOCOL",
+    "compiling": "RESULTS_COMPILING...",
+    "dataSecured": "DATA SECURED BY VICTORY PROTOCOL",
+    "rankMax": "RANK: #1 | SCORE: MAXIMUM",
+    "systemHalt": "SYSTEM_HALT — MISSION FAILED",
+    "defeatProtocol": "DEFEAT_PROTOCOL: ACTIVE",
+    "nextAttempt": "NEXT_ATTEMPT: AVAILABLE",
+    "sessionTerminated": "SESSION_TERMINATED",
+    "cybershow2026": "CYBERGAMESHOW 2026"
+  },
+  "ultimaDomanda": {
+    "inCorso": "ROUND IN PROGRESS",
+    "title": "LAST QUESTION!",
+    "waiting": "WAITING TO START..."
+  },
+  "language": {
+    "switchTo": "IT"
+  },
+  "connection": {
+    "reconnecting": "RECONNECTING…",
+    "offline": "CONNECTION LOST",
+    "buzzerDisabled": "NO NETWORK"
+  }
+}

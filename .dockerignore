@@ -1,0 +1,81 @@
+# Dependencies (rebuilt in container)
+node_modules
+.pnp
+.pnp.js
+
+# Build output (rebuilt by `npm run build` inside container)
+dist
+dist-server
+build
+
+# Heavy media — lives on Fly volume, NOT in image
+media
+CANZONI APP/
+
+# Local DB and backups — volume-mounted in production
+*.db
+*.db-shm
+*.db-wal
+*.db.bak-*
+*.db.backup-*
+drizzle
+
+# Environment files — secrets injected via fly secrets
+.env
+.env.local
+.env.*.local
+
+# Git + IDE + OS
+.git
+.gitignore
+.gitattributes
+.DS_Store
+Thumbs.db
+.vscode
+.idea
+*.swp
+*.swo
+
+# Claude tooling
+.claude
+.agent
+
+# TypeScript / Vite caches
+*.tsbuildinfo
+.vite
+
+# Logs
+logs
+*.log
+npm-debug.log*
+
+# Dev-only test scripts (not part of runtime)
+auto_full.mjs
+auto_verify.mjs
+bot_*.mjs
+demo_*.mjs
+demo_full.mjs
+demo_multipersona.mjs
+review_bot.mjs
+test_*.mjs
+stress_test.mjs
+full_bot.mjs
+cybershow_bots_persistent.mjs
+
+# Docs (not needed in runtime image)
+PROJECT_STATUS.md
+ORCHESTRATION_PLAN.md
+ORCHESTRATION_PROMPTS.md
+CYBERSHOW_INTERACTIVE_2026_PRD_v3.6.md
+CYBERSHOW_INTERACTIVE_2026_PRESENTAZIONE.md
+
+# Misc local-only folders
+streamdeck-plugin
+data
+plans
+design
+
+# Note: scripts/ is intentionally NOT ignored — server/index.ts spawns
+# scripts/build_miniteam_sounds.mjs at boot to generate the 160 per-mini-team
+# buzzer SFX on the production volume. Dev-only scripts are excluded
+# individually above (auto_*.mjs, bot_*.mjs, demo_*.mjs, test_*.mjs, etc.)

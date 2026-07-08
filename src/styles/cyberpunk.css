@@ -1,0 +1,808 @@
+/* =============================================================================
+   CYBERSHOW 2026 — Cyberpunk Theme — TV-Show Premium Edition
+   Palette: #00AEEF (blue), #ED008C (pink), #B2EBF2 (tiffany),
+            #2E8B57 (green), #B22222 (red), #1A1A2E (bg)
+============================================================================= */
+
+/* ---------------------------------------------------------------------------
+   CSS Custom Properties
+--------------------------------------------------------------------------- */
+
+:root {
+  --cyber-blue: #00AEEF;
+  --cyber-pink: #ED008C;
+  --cyber-tiffany: #B2EBF2;
+  --cyber-green: #2E8B57;
+  --cyber-red: #B22222;
+  --cyber-bg: #07070F;
+  --cyber-dark: #040408;
+  --cyber-panel: #0D0D18;
+  --cyber-void: #050508;
+  --cyber-yellow: #FFD700;
+
+  /* Premium multi-tier glow system — richer, deeper, more cinematic */
+  --glow-blue: 0 0 8px rgba(0,174,239,0.6),
+               0 0 24px rgba(0,174,239,0.35),
+               0 0 60px rgba(0,174,239,0.15),
+               0 0 140px rgba(0,174,239,0.05);
+  --glow-pink: 0 0 10px rgba(237,0,140,0.7),
+               0 0 30px rgba(237,0,140,0.35),
+               0 0 80px rgba(237,0,140,0.15),
+               0 0 180px rgba(237,0,140,0.05);
+  --glow-green: 0 0 8px rgba(46,139,87,0.6),
+                0 0 24px rgba(46,139,87,0.3),
+                0 0 60px rgba(46,139,87,0.12);
+  --glow-red: 0 0 8px rgba(178,34,34,0.6),
+              0 0 24px rgba(178,34,34,0.3),
+              0 0 60px rgba(178,34,34,0.12);
+  --glow-ice: 0 0 10px #B2EBF2,
+              0 0 30px rgba(178,235,242,0.35),
+              0 0 80px rgba(178,235,242,0.1);
+  --glow-arena: 0 0 20px rgba(237,0,140,0.5),
+                0 0 60px rgba(237,0,140,0.2),
+                0 0 140px rgba(237,0,140,0.08),
+                0 0 280px rgba(237,0,140,0.03);
+  --glow-gold: 0 0 10px rgba(255,215,0,0.6),
+               0 0 30px rgba(255,215,0,0.3),
+               0 0 80px rgba(255,215,0,0.12),
+               0 0 180px rgba(255,215,0,0.04);
+
+  --border-radius: 1rem;
+
+  /* TV-broadcast noise grain overlay */
+  --noise-opacity: 0.018;
+}
+
+/* ---------------------------------------------------------------------------
+   TV-quality noise grain texture (film grain effect)
+--------------------------------------------------------------------------- */
+
+.noise-overlay::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 99;
+  opacity: var(--noise-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  mix-blend-mode: overlay;
+}
+
+/* ---------------------------------------------------------------------------
+   State utility classes
+--------------------------------------------------------------------------- */
+
+.green-glow {
+  background: linear-gradient(135deg, #0f2a1c 0%, #071a0e 50%, #040d08 100%);
+  box-shadow: var(--glow-green), inset 0 1px 0 rgba(46,139,87,0.15);
+  border: 2px solid rgba(46,139,87,0.7);
+  animation: greenPulse 2s ease-in-out infinite;
+}
+
+.red-lock {
+  background: linear-gradient(135deg, #2a0f0f 0%, #1a0707 50%, #0d0404 100%);
+  box-shadow: var(--glow-red), inset 0 1px 0 rgba(178,34,34,0.15);
+  border: 2px solid rgba(178,34,34,0.7);
+}
+
+.ice-border {
+  border: 3px solid var(--cyber-tiffany) !important;
+  box-shadow: var(--glow-ice) !important;
+  animation: iceGlow 1.5s ease-in-out infinite alternate !important;
+}
+
+.neon-blue {
+  color: var(--cyber-blue);
+  text-shadow: 0 0 6px rgba(0,174,239,0.9),
+               0 0 20px rgba(0,174,239,0.5),
+               0 0 40px rgba(0,174,239,0.2);
+}
+
+.neon-pink {
+  color: var(--cyber-pink);
+  text-shadow: 0 0 6px rgba(237,0,140,0.9),
+               0 0 20px rgba(237,0,140,0.5),
+               0 0 40px rgba(237,0,140,0.2);
+}
+
+.neon-green {
+  color: var(--cyber-green);
+  text-shadow: 0 0 6px rgba(46,139,87,0.9),
+               0 0 20px rgba(46,139,87,0.5),
+               0 0 40px rgba(46,139,87,0.2);
+}
+
+/* ---------------------------------------------------------------------------
+   Panels & containers — Premium glass with animated accent border
+--------------------------------------------------------------------------- */
+
+.cyber-panel {
+  background: linear-gradient(
+    180deg,
+    rgba(255,255,255,0.035) 0%,
+    rgba(255,255,255,0.015) 40%,
+    rgba(0,0,0,0.1) 100%
+  );
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--border-radius);
+  box-shadow:
+    0 4px 20px rgba(0,0,0,0.6),
+    0 12px 50px rgba(0,0,0,0.4),
+    inset 0 1px 0 rgba(255,255,255,0.07),
+    inset 0 -1px 0 rgba(0,0,0,0.3);
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* Animated gradient top border — premium signature */
+.cyber-panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(0,174,239,0.4) 20%,
+    rgba(237,0,140,0.7) 50%,
+    rgba(0,174,239,0.4) 80%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: panelBorderShimmer 4s ease-in-out infinite;
+}
+
+/* Subtle inner light highlight */
+.cyber-panel::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 40%;
+  background: radial-gradient(ellipse at 50% 0%, rgba(255,255,255,0.03) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* ---------------------------------------------------------------------------
+   Buttons — Chrome-metallic premium feel
+--------------------------------------------------------------------------- */
+
+.cyber-btn {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: 0.75rem;
+  padding: 0.75rem 1.5rem;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  border: none;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+}
+
+/* Inner light sweep on hover */
+.cyber-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 40%,
+    rgba(255,255,255,0.12) 50%,
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 0.3s, transform 0.6s;
+  transform: translateX(-100%);
+}
+
+.cyber-btn:hover::after {
+  opacity: 1;
+  transform: translateX(100%);
+}
+
+.cyber-btn:active {
+  transform: scale(0.96);
+  filter: brightness(1.15);
+}
+
+.cyber-btn-primary {
+  background: linear-gradient(180deg, #00c8ff 0%, #00AEEF 40%, #0080b0 100%);
+  color: white;
+  box-shadow: var(--glow-blue),
+              inset 0 1px 0 rgba(255,255,255,0.2),
+              inset 0 -2px 4px rgba(0,0,0,0.3);
+}
+
+.cyber-btn-danger {
+  background: linear-gradient(180deg, #d42020 0%, #B22222 40%, #8b0000 100%);
+  color: white;
+  box-shadow: var(--glow-red),
+              inset 0 1px 0 rgba(255,255,255,0.15),
+              inset 0 -2px 4px rgba(0,0,0,0.3);
+}
+
+.cyber-btn-success {
+  background: linear-gradient(180deg, #38a060 0%, #2E8B57 40%, #1a5c30 100%);
+  color: white;
+  box-shadow: var(--glow-green),
+              inset 0 1px 0 rgba(255,255,255,0.15),
+              inset 0 -2px 4px rgba(0,0,0,0.3);
+}
+
+.cyber-btn-accent {
+  background: linear-gradient(180deg, #ff20a0 0%, #ED008C 40%, #a00060 100%);
+  color: white;
+  box-shadow: var(--glow-pink),
+              inset 0 1px 0 rgba(255,255,255,0.2),
+              inset 0 -2px 4px rgba(0,0,0,0.3);
+}
+
+.cyber-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+  box-shadow: none;
+  animation: none;
+  filter: grayscale(0.9) brightness(0.7);
+  pointer-events: none;
+}
+
+/* ---------------------------------------------------------------------------
+   Buzzer button — Hero element, maximum visual impact
+--------------------------------------------------------------------------- */
+
+.buzzer-btn {
+  width: min(280px, 75vw);
+  height: min(280px, 75vw);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 25%, rgba(255,255,255,0.06) 0%, transparent 40%),
+    radial-gradient(circle at 40% 30%, rgba(237,0,140,0.3) 0%, rgba(237,0,140,0.08) 30%, rgba(20,5,15,0.95) 55%, #050508 100%);
+  border: 2px solid rgba(237,0,140,0.6);
+  border-radius: 50%;
+  box-shadow:
+    var(--glow-arena),
+    inset 0 0 50px rgba(237,0,140,0.06),
+    inset 0 -10px 30px rgba(0,0,0,0.5);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Bangers', sans-serif;
+  font-size: clamp(2rem, 10vw, 4rem);
+  letter-spacing: 0.2em;
+  color: white;
+  text-shadow:
+    0 0 10px rgba(255,255,255,0.8),
+    0 0 30px rgba(237,0,140,0.5),
+    0 0 60px rgba(237,0,140,0.2),
+    0 2px 4px rgba(0,0,0,0.8);
+  animation: buzzerPulse 2s ease-in-out infinite;
+  transition: transform 0.1s;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Specular highlight — top-left fresnel */
+.buzzer-btn::before {
+  content: '';
+  position: absolute;
+  top: 6%;
+  left: 10%;
+  width: 30%;
+  height: 22%;
+  background: radial-gradient(ellipse at 50% 50%,
+    rgba(255,255,255,0.12) 0%,
+    rgba(255,255,255,0.04) 50%,
+    transparent 100%
+  );
+  border-radius: 50%;
+  filter: blur(6px);
+}
+
+/* Inner ring glow */
+.buzzer-btn::after {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  border: 1px solid rgba(237,0,140,0.15);
+  box-shadow: inset 0 0 20px rgba(237,0,140,0.05);
+  pointer-events: none;
+}
+
+.buzzer-btn:active {
+  transform: scale(0.92);
+  filter: brightness(1.3);
+}
+
+.buzzer-btn.disabled {
+  background: radial-gradient(circle at 35% 35%, #141414 0%, #0a0a0a 60%, #050505 100%);
+  border-color: rgba(255,255,255,0.06);
+  box-shadow: inset 0 0 20px rgba(0,0,0,0.5);
+  animation: none;
+  cursor: not-allowed;
+  opacity: 0.35;
+}
+
+.buzzer-btn.disabled::before,
+.buzzer-btn.disabled::after {
+  display: none;
+}
+
+/* ---------------------------------------------------------------------------
+   Scanlines overlay — Subtle cinematic TV broadcast feel
+--------------------------------------------------------------------------- */
+
+.scanlines {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.035) 2px,
+    rgba(0,0,0,0.035) 4px
+  );
+  /* Subtle CRT flicker */
+  animation: crtFlicker 8s linear infinite;
+}
+
+/* ---------------------------------------------------------------------------
+   Ice border effect (freeze state)
+--------------------------------------------------------------------------- */
+
+.ice-overlay {
+  position: absolute;
+  inset: 0;
+  border: 5px solid var(--cyber-tiffany);
+  box-shadow:
+    inset 0 0 50px rgba(178,235,242,0.25),
+    inset 0 0 100px rgba(178,235,242,0.1),
+    var(--glow-ice);
+  pointer-events: none;
+  z-index: 10;
+  border-radius: inherit;
+  animation: iceGlow 1s ease-in-out infinite alternate;
+}
+
+/* ---------------------------------------------------------------------------
+   Particles background
+--------------------------------------------------------------------------- */
+
+.particles-bg {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.particle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: var(--cyber-blue);
+  border-radius: 50%;
+  animation: particleFloat linear infinite;
+  opacity: 0.8;
+  box-shadow: 0 0 4px currentColor;
+}
+
+/* ---------------------------------------------------------------------------
+   Circuit grid background — richer lines
+--------------------------------------------------------------------------- */
+
+.circuit-bg {
+  background-image:
+    linear-gradient(rgba(0,174,239,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,174,239,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* ---------------------------------------------------------------------------
+   Progress bar — premium with glow
+--------------------------------------------------------------------------- */
+
+.progress-track {
+  background: rgba(255,255,255,0.06);
+  border-radius: 999px;
+  overflow: hidden;
+  height: 8px;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.5);
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--cyber-blue), #00d4ff, var(--cyber-pink));
+  box-shadow: 0 0 8px var(--cyber-blue), 0 0 20px rgba(0,174,239,0.3);
+  transition: width 0.1s linear;
+  position: relative;
+}
+
+/* Shine sweep on progress fill */
+.progress-fill::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: linear-gradient(180deg, rgba(255,255,255,0.25) 0%, transparent 100%);
+  border-radius: 999px 999px 0 0;
+}
+
+.progress-fill.danger {
+  background: linear-gradient(90deg, var(--cyber-red), #ff4444, #ff6060);
+  box-shadow: 0 0 8px var(--cyber-red), 0 0 20px rgba(178,34,34,0.3);
+}
+
+/* ---------------------------------------------------------------------------
+   Glitch text effect — enhanced with sharper cuts
+--------------------------------------------------------------------------- */
+
+.glitch-text {
+  position: relative;
+}
+
+.glitch-text::before,
+.glitch-text::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.glitch-text::before {
+  color: var(--cyber-blue);
+  clip-path: polygon(0 0, 100% 0, 100% 35%, 0 35%);
+  transform: translate(-3px);
+  animation: glitchTop 3s infinite linear alternate-reverse;
+}
+
+.glitch-text::after {
+  color: var(--cyber-pink);
+  clip-path: polygon(0 65%, 100% 65%, 100% 100%, 0 100%);
+  transform: translate(3px);
+  animation: glitchBottom 2.5s infinite linear alternate-reverse;
+}
+
+/* ---------------------------------------------------------------------------
+   Keyframes — Premium TV-quality animations
+--------------------------------------------------------------------------- */
+
+@keyframes greenPulse {
+  0%, 100% {
+    box-shadow: 0 0 10px rgba(46,139,87,0.5),
+                0 0 30px rgba(46,139,87,0.2),
+                inset 0 0 10px rgba(46,139,87,0.05);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(46,139,87,0.8),
+                0 0 60px rgba(46,139,87,0.4),
+                0 0 120px rgba(46,139,87,0.1),
+                inset 0 0 20px rgba(46,139,87,0.08);
+  }
+}
+
+@keyframes iceGlow {
+  from {
+    box-shadow: inset 0 0 20px rgba(178,235,242,0.15),
+                0 0 10px var(--cyber-tiffany),
+                0 0 30px rgba(178,235,242,0.1);
+  }
+  to {
+    box-shadow: inset 0 0 50px rgba(178,235,242,0.3),
+                0 0 25px var(--cyber-tiffany),
+                0 0 60px rgba(178,235,242,0.2);
+  }
+}
+
+@keyframes buzzerPulse {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(237,0,140,0.5),
+                0 0 60px rgba(237,0,140,0.15),
+                0 0 140px rgba(237,0,140,0.05),
+                inset 0 0 30px rgba(237,0,140,0.04);
+  }
+  50% {
+    box-shadow: 0 0 35px rgba(237,0,140,0.8),
+                0 0 100px rgba(237,0,140,0.3),
+                0 0 200px rgba(237,0,140,0.08),
+                inset 0 0 40px rgba(237,0,140,0.06);
+  }
+}
+
+@keyframes loadingBar {
+  0%   { transform: translateX(-150%); }
+  100% { transform: translateX(500%); }
+}
+
+@keyframes particleFloat {
+  0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.6; }
+  90% { opacity: 0.6; }
+  100% { transform: translateY(-20vh) rotate(360deg); opacity: 0; }
+}
+
+@keyframes glitchTop {
+  2% { transform: translate(-3px, 0); }
+  4% { transform: translate(3px, 0); }
+  6% { transform: translate(0, 0); }
+}
+
+@keyframes glitchBottom {
+  2% { transform: translate(3px, 0); }
+  4% { transform: translate(-3px, 0); }
+  6% { transform: translate(0, 0); }
+}
+
+@keyframes countdownPop {
+  0% { transform: scale(2); opacity: 0; filter: blur(4px); }
+  25% { filter: blur(0); }
+  30% { transform: scale(1); opacity: 1; }
+  70% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(0.8); opacity: 0; }
+}
+
+@keyframes victoryShine {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes lockShake {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  15% { transform: translateX(-6px) rotate(-4deg); }
+  30% { transform: translateX(6px) rotate(4deg); }
+  45% { transform: translateX(-5px) rotate(-3deg); }
+  60% { transform: translateX(5px) rotate(3deg); }
+  75% { transform: translateX(-2px) rotate(-1deg); }
+  90% { transform: translateX(2px) rotate(1deg); }
+}
+
+@keyframes panelBorderShimmer {
+  0%, 100% { background-position: 0% 0%; }
+  50% { background-position: 100% 0%; }
+}
+
+@keyframes crtFlicker {
+  0% { opacity: 1; }
+  5% { opacity: 0.98; }
+  10% { opacity: 1; }
+  15% { opacity: 0.99; }
+  20% { opacity: 1; }
+  92% { opacity: 1; }
+  93% { opacity: 0.97; }
+  94% { opacity: 1; }
+}
+
+/* TV-quality light beam sweep — used on hero elements */
+@keyframes lightSweep {
+  0% { transform: translateX(-100%) skewX(-15deg); }
+  100% { transform: translateX(400%) skewX(-15deg); }
+}
+
+/* Holographic shimmer for premium text */
+@keyframes holoShimmer {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Radial pulse ring expansion */
+@keyframes pulseRing {
+  0% { transform: scale(0.95); opacity: 0.8; }
+  50% { transform: scale(1.05); opacity: 0.4; }
+  100% { transform: scale(0.95); opacity: 0.8; }
+}
+
+/* Dramatic score reveal pop */
+@keyframes scorePop {
+  0% { transform: scale(0.3); opacity: 0; filter: blur(8px); }
+  60% { transform: scale(1.15); opacity: 1; filter: blur(0); }
+  80% { transform: scale(0.95); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* ---------------------------------------------------------------------------
+   State-specific backgrounds — richer depth
+--------------------------------------------------------------------------- */
+
+.state-green-bg {
+  background:
+    radial-gradient(ellipse at 50% 30%, rgba(46,139,87,0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 80%, rgba(46,139,87,0.06) 0%, transparent 40%),
+    var(--cyber-void);
+}
+
+.state-red-bg {
+  background:
+    radial-gradient(ellipse at 50% 30%, rgba(178,34,34,0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 80%, rgba(178,34,34,0.06) 0%, transparent 40%),
+    var(--cyber-void);
+}
+
+.state-waiting-bg {
+  background:
+    radial-gradient(ellipse at 50% 50%, rgba(13,13,24,1) 0%, var(--cyber-void) 70%);
+}
+
+/* ---------------------------------------------------------------------------
+   Digital Arena — utility classes (sharpened)
+--------------------------------------------------------------------------- */
+
+/* Tiny tech label — premium monospace */
+.arena-label {
+  font-family: 'Orbitron', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  color: rgba(0,174,239,0.6);
+  text-transform: uppercase;
+  font-weight: 500;
+  text-shadow: 0 0 6px rgba(0,174,239,0.15);
+}
+
+/* Thin horizontal tech divider — gradient with glow */
+.arena-divider {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(0,174,239,0.2) 15%,
+    rgba(0,174,239,0.5) 35%,
+    rgba(237,0,140,0.5) 65%,
+    rgba(237,0,140,0.2) 85%,
+    transparent 100%
+  );
+  flex-shrink: 0;
+  box-shadow: 0 0 8px rgba(0,174,239,0.1);
+}
+
+/* Short accent line (left-aligned) */
+.arena-line {
+  height: 1px;
+  background: linear-gradient(90deg, var(--cyber-pink), transparent);
+  opacity: 0.7;
+}
+
+/* Arena bracket corners — sharper, more visible */
+.arena-brackets {
+  position: relative;
+}
+.arena-brackets::before,
+.arena-brackets::after {
+  content: '';
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-color: rgba(0,174,239,0.5);
+  border-style: solid;
+  pointer-events: none;
+  transition: border-color 0.3s;
+}
+.arena-brackets::before {
+  top: -1px;
+  left: -1px;
+  border-width: 2px 0 0 2px;
+}
+.arena-brackets::after {
+  bottom: -1px;
+  right: -1px;
+  border-width: 0 2px 2px 0;
+}
+
+/* ---------------------------------------------------------------------------
+   Countdown display — enhanced with blur pop
+--------------------------------------------------------------------------- */
+
+.countdown-number {
+  font-family: 'Bangers', sans-serif;
+  font-size: clamp(6rem, 30vw, 12rem);
+  font-weight: 900;
+  color: white;
+  text-shadow:
+    0 0 6px rgba(255,255,255,1),
+    0 0 20px rgba(237,0,140,0.8),
+    0 0 50px rgba(237,0,140,0.4),
+    0 0 100px rgba(237,0,140,0.15),
+    0 4px 8px rgba(0,0,0,0.8);
+  animation: countdownPop 1s ease-in-out forwards;
+  display: block;
+}
+
+/* ---------------------------------------------------------------------------
+   Gold rain (winner state)
+--------------------------------------------------------------------------- */
+
+.gold-particle {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: var(--cyber-yellow);
+  border-radius: 50%;
+  animation: goldRain linear infinite;
+  box-shadow: 0 0 8px var(--cyber-yellow), 0 0 16px rgba(255,215,0,0.3);
+}
+
+@keyframes goldRain {
+  0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+}
+
+/* ---------------------------------------------------------------------------
+   TV-broadcast bar — premium lower-third style
+--------------------------------------------------------------------------- */
+
+.tv-bar {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(237,0,140,0.08) 10%,
+    rgba(237,0,140,0.12) 50%,
+    rgba(237,0,140,0.08) 90%,
+    transparent 100%
+  );
+  border-top: 1px solid rgba(237,0,140,0.3);
+  border-bottom: 1px solid rgba(237,0,140,0.15);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* ---------------------------------------------------------------------------
+   Holographic text effect (premium titles)
+--------------------------------------------------------------------------- */
+
+.holo-text {
+  background: linear-gradient(
+    90deg,
+    #00AEEF 0%,
+    #ED008C 25%,
+    #FFD700 50%,
+    #ED008C 75%,
+    #00AEEF 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: holoShimmer 3s ease-in-out infinite;
+}
+
+/* ---------------------------------------------------------------------------
+   Light sweep effect (premium)
+--------------------------------------------------------------------------- */
+
+.light-sweep {
+  position: relative;
+  overflow: hidden;
+}
+
+.light-sweep::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,255,255,0.06),
+    transparent
+  );
+  animation: lightSweep 6s ease-in-out infinite;
+}

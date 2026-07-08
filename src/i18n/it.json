@@ -1,0 +1,258 @@
+{
+  "app": {
+    "title": "CYBERGAMESHOW",
+    "subtitle": "INTERACTIVE 2026"
+  },
+  "login": {
+    "namePlaceholder": "Il tuo nome",
+    "nameLabel": "Nome",
+    "element": "ELEMENTO",
+    "chooseTeam": "Scegli il tuo elemento",
+    "chooseRole": "Come vuoi giocare?",
+    "roleCaptain": "CAPOSQUADRA",
+    "roleCaptainDesc": "Crea la tua mini-squadra",
+    "roleParticipant": "PARTECIPANTE",
+    "roleParticipantDesc": "Entra con il codice del tuo capo",
+    "chooseMiniTeam": "Scegli il nome della tua squadra",
+    "miniTeamNameTaken": "Nome già occupato",
+    "enterCode": "Inserisci il codice a 4 cifre",
+    "codeInvalid": "Codice non valido",
+    "codeWrongTeam": "Codice di un altro elemento",
+    "noNewTeams": "Il gioco è iniziato: entra con il codice",
+    "miniTeamFull": "Mini-squadra al completo",
+    "tooManyAttempts": "Troppi tentativi. Riprova tra qualche secondo",
+    "join": "ENTRA",
+    "next": "AVANTI",
+    "nameTooLong": "Max 25 caratteri",
+    "nameRequired": "Inserisci un nome",
+    "teamFull": "Squadra piena",
+    "teamLocked": "Squadra bloccata",
+    "connecting": "CONNESSIONE...",
+    "createTeam": "CREA SQUADRA",
+    "back": "INDIETRO"
+  },
+  "miniTeam": {
+    "yourCode": "Il tuo codice",
+    "shareCode": "Condividi questo codice con la tua squadra",
+    "captain": "CAPOSQUADRA",
+    "yourTeam": "La tua mini-squadra",
+    "code": "CODE",
+    "share": "CONDIVIDI",
+    "copied": "COPIATO",
+    "shareTitle": "CYBERGAMESHOW — Unisciti alla mia squadra",
+    "shareText": "Unisciti alla mia squadra {team} su CYBERGAMESHOW! Codice: {code}"
+  },
+  "lobby": {
+    "waiting": "In attesa dell'inizio...",
+    "players": "giocatori",
+    "getReady": "Preparati!",
+    "miniTeam": "Mini-squadra",
+    "systemEngaged": "SYSTEM:ENGAGED"
+  },
+  "elements": {
+    "blue": "Acqua",
+    "red": "Fuoco",
+    "green": "Terra",
+    "yellow": "Aria"
+  },
+  "captain": {
+    "banner": "Sei capitano — non uscire dal gioco"
+  },
+  "waiting": {
+    "title": "IN ATTESA",
+    "score": "Punteggio",
+    "points": "punti",
+    "nextQuestion": "In attesa dell'inizio del gioco"
+  },
+  "rounds": {
+    "round1": "IL MUSICHIERE",
+    "round2": "IL VIDEO QUIZ",
+    "round3": "PERSONAGGI FAMOSI",
+    "roundN": "ROUND {round}",
+    "semifinalissima": "SEMIFINALISSIMA",
+    "nextIncoming": "PROSSIMA DOMANDA IN ARRIVO...",
+    "aboutToStart": "STA PER INIZIARE..."
+  },
+  "rules": {
+    "title": "REGOLAMENTO",
+    "howToPlay": "COME SI GIOCA",
+    "haveFun": "BUON DIVERTIMENTO A TUTTI!",
+    "close": "CHIUDI",
+    "rule1": {
+      "title": "Solo il Capo Squadra",
+      "text": "Solo il capo squadra può premere il buzzer e rispondere. Il resto della squadra supporta e suggerisce."
+    },
+    "rule2": {
+      "title": "Premi solo se sai",
+      "text": "Premi il buzzer solo se conosci davvero la risposta. Non prenotarti per bloccare gli altri — non è fair play!"
+    },
+    "rule3": {
+      "title": "La chat si apre al buzz",
+      "text": "Dopo aver premuto il buzzer, si apre una chat dove il capo squadra scrive la risposta. Usala con cura."
+    },
+    "rule4": {
+      "title": "Lavoro di squadra",
+      "text": "La squadra può suggerire al capo al momento del buzz, ma è il capo a scrivere la risposta finale."
+    },
+    "rule5": {
+      "title": "Niente parolacce",
+      "text": "Il linguaggio nella chat deve essere rispettoso. Parolacce o insulti possono portare alla squalifica."
+    },
+    "rule6": {
+      "title": "Un solo buzz per domanda",
+      "text": "Ogni squadra può buzzare una volta per domanda. Pensa bene prima di prenotarti!"
+    },
+    "rule7": {
+      "title": "Round 1 — Il Musichiere",
+      "text": "Rispondi con artista e/o titolo della canzone. Puoi ottenere punti parziali per artista o titolo separati."
+    },
+    "rule8": {
+      "title": "Rispetta il gioco",
+      "text": "Il verdetto della regia è definitivo. Goditi lo show e divertiti con la tua squadra!"
+    }
+  },
+  "countdown": {
+    "ready": "PRONTI?"
+  },
+  "buzzer": {
+    "buzz": "BUZZ!",
+    "press": "PREMI!",
+    "wait": "ASPETTA IL BUZZER"
+  },
+  "green": {
+    "yourTurn": "TOCCA A TE!",
+    "typeAnswer": "Scrivi la risposta...",
+    "submit": "INVIA",
+    "timeLeft": "Tempo rimasto",
+    "teamAnswering": "La tua squadra risponde!",
+    "helpTeam": "Suggerisci ai compagni!"
+  },
+  "red": {
+    "locked": "BLOCCATO",
+    "teamAnswering": "Squadra {team} sta rispondendo..."
+  },
+  "correct": {
+    "title": "CORRETTO!",
+    "wellDone": "Ottimo lavoro!",
+    "points": "+{points} punti"
+  },
+  "error": {
+    "title": "SBAGLIATA!",
+    "wrong": "Risposta errata",
+    "tryAgain": "Buzzer riaperti..."
+  },
+  "reveal": {
+    "title": "LA RISPOSTA ERA..."
+  },
+  "chat": {
+    "placeholder": "Suggerisci... (max 40 car.)",
+    "send": "Invia"
+  },
+  "roundWinner": {
+    "title": "HAI VINTO IL ROUND!",
+    "round": "ROUND {round}",
+    "points": "+{points} punti",
+    "celebrate": "Ottimo lavoro!",
+    "miniTeam": "MICRO-SQUADRA"
+  },
+  "states": {
+    "classifica": "CLASSIFICA",
+    "roundInProgress": "ROUND IN CORSO",
+    "captainBuzzing": "IL CAPO SQUADRA\nSTA BUZZANDO",
+    "waitingForBuzz": "IN ATTESA DEL BUZZ...",
+    "waitingForNextRound": "IN ATTESA DEL ROUND SUCCESSIVO...",
+    "roundWithLabel": "ROUND {round} — {name}",
+    "winnerSuspense": "IL VINCITORE\nDEL ROUND {round}\nÈ…",
+    "winnerRoundLabel": "ROUND {round}",
+    "winnerIntro": "VINCE IL ROUND",
+    "miniTeamLabel": "MICRO-SQUADRA: {name}",
+    "classificaObscured": "CLASSIFICA OSCURATA",
+    "finalistsComingSoon": "I FINALISTI SARANNO RIVELATI A BREVE",
+    "watchMainScreen": "GUARDA LO SCHERMO PRINCIPALE",
+    "youBadge": "TU",
+    "points": "PT",
+    "miniTeamsLabel": "MINI SQUADRE",
+    "reconnecting": "RICONNESSIONE...",
+    "reconnectingBar": "riconnessione..."
+  },
+  "paused": {
+    "title": "GIOCO IN PAUSA",
+    "message": "Riprenderemo tra poco..."
+  },
+  "spectator": {
+    "title": "GUARDA LO SHOW",
+    "semifinale": "Segui la semifinale sul maxi schermo!",
+    "finalissima": "Segui la finalissima sul maxi schermo!",
+    "mode": "MODALITÀ SPETTATORE",
+    "semifinaleInProgress": "SEMIFINALE\nIN CORSO",
+    "watchMainScreen": "GUARDA LO SCHERMO PRINCIPALE",
+    "live": "LIVE",
+    "manchesWon": "MANCHE VINTE"
+  },
+  "eliminated": {
+    "title": "SIETE STATI ELIMINATI",
+    "message": "Continuate a guardare lo show!",
+    "msg": "Continuate a guardare lo show!",
+    "congrats": "Avete fatto un ottimo lavoro!",
+    "header": "SEMIFINALE — ESITO",
+    "confirmed": "ELIMINATION_CONFIRMED",
+    "thanks": "GRAZIE PER AVER GIOCATO"
+  },
+  "finalist": {
+    "title": "SIETE IN FINALE!",
+    "message": "Preparatevi per la finalissima!",
+    "msg": "Preparatevi per la finalissima!",
+    "header": "SEMIFINALE — SUPERATO",
+    "confirmed": "FINALIST_CONFIRMED",
+    "prepare": "PREPARATI PER LA FINALISSIMA"
+  },
+  "finalissima": {
+    "active": "STATE GIOCANDO!",
+    "waiting": "Attendete il vostro turno...",
+    "timerStart": "VIA!",
+    "correct": "CORRETTO! Avanti...",
+    "wrong": "SBAGLIATA! Si riparte dall'inizio!",
+    "timeHidden": "I punti sono segreti...",
+    "reveal": "E IL VINCITORE È...",
+    "yourTurn": "IL TUO TURNO",
+    "header": "FINALISSIMA — IL TUO TURNO",
+    "waitingFirst": "IN ATTESA DELLA PRIMA DOMANDA...",
+    "turn": "FINALISSIMA — TURNO {turn}",
+    "correctAnswers": "{count} RISPOSTE CORRETTE"
+  },
+  "finale": {
+    "lobby": "SEMIFINALE IN ARRIVO...",
+    "wait": "Preparati per i risultati!",
+    "winner": "VITTORIA!",
+    "winnerMsg": "La vostra squadra ha vinto!",
+    "loser": "ELIMINATI",
+    "loserMsg": "Non questa volta...",
+    "end": "GRAZIE!",
+    "endMsg": "Grazie per aver partecipato!",
+    "seeYou": "Alla prossima!",
+    "ranking": "CLASSIFICA FINALE / FINAL RANKING",
+    "protocolActivated": "VICTORY PROTOCOL — ACTIVATED",
+    "protocol": "VICTORY PROTOCOL",
+    "compiling": "RESULTS_COMPILING...",
+    "dataSecured": "DATA SECURED BY VICTORY PROTOCOL",
+    "rankMax": "RANK: #1 | SCORE: MAXIMUM",
+    "systemHalt": "SYSTEM_HALT — MISSION FAILED",
+    "defeatProtocol": "DEFEAT_PROTOCOL: ACTIVE",
+    "nextAttempt": "NEXT_ATTEMPT: AVAILABLE",
+    "sessionTerminated": "SESSION_TERMINATED",
+    "cybershow2026": "CYBERGAMESHOW 2026"
+  },
+  "ultimaDomanda": {
+    "inCorso": "ROUND IN CORSO",
+    "title": "ULTIMA DOMANDA!",
+    "waiting": "IN ATTESA DI INIZIARE..."
+  },
+  "language": {
+    "switchTo": "EN"
+  },
+  "connection": {
+    "reconnecting": "RICONNESSIONE…",
+    "offline": "CONNESSIONE PERSA",
+    "buzzerDisabled": "RETE NON DISPONIBILE"
+  }
+}
